@@ -4,7 +4,8 @@
 <head>
 
 <title>Shatter's Gaming Store</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="store.css">
 
 <link rel="stylesheet"
@@ -431,27 +432,60 @@ onclick="clearCart()">
     </div>
 
      </div>
-    <!-- ==========================
+   <!-- ==========================
      PAYMENT SUCCESS POPUP
 ========================== -->
 
-<div id="payment-success-popup" class="checkout-overlay">
+<div id="payment-success-popup"
+     class="checkout-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="payment-success-title">
 
-    <div class="checkout-box">
+    <div class="checkout-box success-box">
 
-        <h2>
-            🎮 Payment Complete!
+        <div class="success-particles" aria-hidden="true"></div>
+
+        <div class="success-icon" aria-hidden="true">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h2 id="payment-success-title">
+            Payment Successful!
         </h2>
 
         <p id="payment-success-message">
-            Your order was successful.
+            Thank you for supporting Shatter's Gaming.
         </p>
 
+        <div class="success-order-details">
+
+            <div class="success-detail-row">
+
+                <span>Order ID</span>
+
+                <strong id="success-order-id">—</strong>
+
+            </div>
+
+            <div class="success-detail-row">
+
+                <span>Total Paid</span>
+
+                <strong id="success-order-total">—</strong>
+
+            </div>
+
+        </div>
+
         <button id="close-payment-success">
-            Continue
+            Continue Shopping
+            <i class="fa-solid fa-arrow-right"></i>
         </button>
 
     </div>
+
+</div>
 
 </div> 
 
