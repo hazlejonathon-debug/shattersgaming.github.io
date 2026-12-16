@@ -797,7 +797,31 @@ function showNotification(message){
 
 
 
+/* ==========================================
+   PURCHASE SUCCESS SOUND
+========================================== */
 
+const purchaseSound = new Audio(
+    "sounds/purchase-success.mp3"
+);
+
+purchaseSound.preload = "auto";
+purchaseSound.volume = 0.5;
+
+function playPurchaseSound(){
+
+    purchaseSound.currentTime = 0;
+
+    purchaseSound.play().catch(error => {
+
+        console.warn(
+            "Purchase sound could not play:",
+            error
+        );
+
+    });
+
+}
 /* ==========================================
    PAYPAL CHECKOUT
 ========================================== */
@@ -1019,7 +1043,9 @@ else{
 /* ==========================================
    PAYMENT SUCCESS
 ========================================== */
-
+if(details.status === "COMPLETED"){
+    playPurchaseSound();
+}
 
 const checkoutPopup =
 document.getElementById(
