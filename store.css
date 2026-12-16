@@ -1491,3 +1491,31 @@ nav a:hover{
     }
 
 }
+/* ==========================================
+   PAYMENT SUCCESS OVERFLOW FIX
+========================================== */
+
+#payment-success-popup .success-box {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#close-payment-success {
+    box-sizing: border-box;
+}
+
+@keyframes crystalParticles {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    30% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
