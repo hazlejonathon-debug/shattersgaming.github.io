@@ -1241,3 +1241,253 @@ nav a:hover{
     letter-spacing:1px;
 
 }
+/* ==========================================
+   PREMIUM PAYMENT SUCCESS POPUP
+========================================== */
+
+#payment-success-popup .success-box {
+    position: relative;
+    width: min(440px, 92vw);
+    max-height: 90vh;
+    padding: 35px 28px;
+    box-sizing: border-box;
+    overflow: auto;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #101014,
+        #070709
+    );
+
+    border: 1px solid #39ff14;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 25px rgba(57, 255, 20, 0.18),
+        0 0 60px rgba(153, 51, 255, 0.2),
+        0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+
+/* ==========================================
+   ANIMATED SUCCESS ICON
+========================================== */
+
+#payment-success-popup .success-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 24px;
+
+    border: 2px solid #39ff14;
+    border-radius: 50%;
+
+    background: rgba(57, 255, 20, 0.06);
+    color: #39ff14;
+    font-size: 38px;
+
+    box-shadow:
+        0 0 22px rgba(57, 255, 20, 0.35),
+        inset 0 0 18px rgba(57, 255, 20, 0.1);
+}
+
+#payment-success-popup.active .success-icon {
+    animation: successIconReveal 0.65s ease-out;
+}
+
+@keyframes successIconReveal {
+    0% {
+        transform: scale(0.3) rotate(-30deg);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================
+   SUCCESS TEXT
+========================================== */
+
+#payment-success-popup h2 {
+    position: relative;
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(18px, 4.5vw, 23px);
+    font-weight: 800;
+    color: #39ff14;
+    margin: 0 0 14px;
+
+    text-shadow:
+        0 0 15px rgba(57, 255, 20, 0.4);
+}
+
+#payment-success-message {
+    position: relative;
+    color: #bdbdc7;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   ORDER DETAILS
+========================================== */
+
+#payment-success-popup .success-order-details {
+    position: relative;
+    padding: 16px;
+    margin: 24px 0;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+}
+
+#payment-success-popup .success-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+#payment-success-popup .success-detail-row:first-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#payment-success-popup .success-detail-row span {
+    color: #a0a0ad;
+    white-space: nowrap;
+}
+
+#payment-success-popup .success-detail-row strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+    color: #ffffff;
+}
+
+#success-order-total {
+    color: #39ff14 !important;
+    font-size: 17px;
+}
+
+
+/* ==========================================
+   CONTINUE SHOPPING BUTTON
+========================================== */
+
+#close-payment-success {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 16px 20px;
+
+    border: 1px solid #39ff14;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        110deg,
+        #39ff14,
+        #9933ff
+    );
+
+    color: #08080b;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#close-payment-success:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 18px rgba(57, 255, 20, 0.4),
+        0 0 24px rgba(153, 51, 255, 0.35);
+}
+
+#close-payment-success:active {
+    transform: translateY(0);
+}
+
+
+/* ==========================================
+   CRYSTAL PARTICLE EFFECT
+========================================== */
+
+#payment-success-popup .success-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 12% 15%, #39ff14 1px, transparent 3px),
+        radial-gradient(circle at 84% 20%, #9933ff 2px, transparent 4px),
+        radial-gradient(circle at 22% 38%, #9933ff 1px, transparent 3px),
+        radial-gradient(circle at 92% 45%, #39ff14 1px, transparent 3px),
+        radial-gradient(circle at 65% 8%, #39ff14 2px, transparent 4px),
+        radial-gradient(circle at 33% 10%, #9933ff 1px, transparent 3px);
+
+    opacity: 0;
+}
+
+#payment-success-popup.active .success-particles {
+    animation: crystalParticles 1.8s ease-out forwards;
+}
+
+@keyframes crystalParticles {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    30% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #payment-success-popup.active .success-icon,
+    #payment-success-popup.active .success-particles {
+        animation: none;
+    }
+
+    #close-payment-success {
+        transition: none;
+    }
+
+}
