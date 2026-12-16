@@ -1318,3 +1318,6 @@ changeQuantity;
 
 window.removeFromCart =
 removeFromCart;
+
+window.playPurchaseSound =
+playPurchaseSound;
