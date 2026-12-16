@@ -1043,8 +1043,39 @@ else{
 /* ==========================================
    PAYMENT SUCCESS
 ========================================== */
-if(details.status === "COMPLETED"){
+
+const capture =
+    details.purchase_units?.[0]?.payments?.captures?.[0];
+
+const orderIdElement =
+    document.getElementById("success-order-id");
+
+const orderTotalElement =
+    document.getElementById("success-order-total");
+
+if(orderIdElement){
+
+    orderIdElement.textContent =
+        details.id || data.orderID || "Unavailable";
+
+}
+
+if(orderTotalElement){
+
+    orderTotalElement.textContent =
+        capture?.status === "COMPLETED" && capture.amount
+        ? new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: capture.amount.currency_code
+        }).format(Number(capture.amount.value))
+        : "Not confirmed";
+
+}
+
+if(capture?.status === "COMPLETED"){
+
     playPurchaseSound();
+
 }
 
 const checkoutPopup =
